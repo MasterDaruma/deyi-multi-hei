@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在线试用得意多重黑的 300、400、500 三个字重，比较正文与标题效果。">
+<title>得意多重黑 · 在线试字</title>
+<style>
+@font-face { font-family:Deyi; src:url(assets/DeyiMultiHei-300.woff) format("woff"); font-weight:300; }
+@font-face { font-family:Deyi; src:url(assets/DeyiMultiHei-400.woff) format("woff"); font-weight:400; }
+@font-face { font-family:Deyi; src:url(assets/DeyiMultiHei-500.woff) format("woff"); font-weight:500; }
+:root{--ink:#30231d;--paper:#fffbf3;--bg:#eeeadf;--muted:#6b5142;--accent:#863e2b;--line:#ddcfc0;--preview-size:32px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.54 system-ui,sans-serif}
+main{width:min(100% - 32px,1240px);margin:auto;padding-bottom:48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px;padding:clamp(24px,5vw,64px) 0 18px}
+h1{font:500 clamp(38px,6vw,72px)/1.13 Deyi,sans-serif;margin:0;color:var(--ink)}
+a{color:var(--accent);text-underline-offset:.22em}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;padding-top:12px}
+header p{margin:.5rem 0 0;color:var(--muted)}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.panels.single{grid-template-columns:minmax(0,1fr)}
+article{background:var(--paper);padding:15px 18px 21px;border-top:2px solid var(--line);min-width:0}
+article[data-weight="500"]{border-top-color:var(--accent)}
+article h2{font:600 15px/1.4 system-ui,sans-serif;margin:0 0 13px;color:var(--muted)}
+.sample{font-family:Deyi,sans-serif;font-size:var(--preview-size);font-synthesis:none;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;min-height:5em}
+[data-weight="300"] .sample{font-weight:300}
+[data-weight="400"] .sample{font-weight:400}
+[data-weight="500"] .sample{font-weight:500}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:8px 0 12px}
+button,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid #a38d7e;border-radius:5px}
+button,select{min-height:38px;padding:5px 10px}
+button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:124px}
+textarea{width:100%;padding:10px;min-height:76px;display:block;resize:vertical}
+label[for=text]{display:block;margin:0 0 5px;color:var(--muted)}
+footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;color:var(--muted)}
+#status{color:var(--muted);min-height:1.45em}
+[hidden]{display:none!important}
+@media(max-width:780px){.panels{grid-template-columns:minmax(0,1fr)}.sample{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>得意多重黑</h1><p>输入文字，比较 300、400 和 500 的排版效果。</p></div>
+<nav aria-label="相关链接">
+<a href="https://github.com/MasterDaruma/deyi-multi-hei">项目主页</a>
+<a href="https://github.com/MasterDaruma/deyi-multi-hei/releases/latest">下载安装</a>
+<a href="https://github.com/MasterDaruma/deyi-multi-hei/issues/new">提交反馈</a>
+</nav>
+</header>
+<div class="controls" aria-label="试字设置">
+<button type="button" data-preset="body" aria-pressed="true">正文</button>
+<button type="button" data-preset="title" aria-pressed="false">标题</button>
+<button type="button" data-preset="latin" aria-pressed="false">英文与数字</button>
+<label for="size">字号</label>
+<input id="size" type="range" min="16" max="96" value="32" step="1"><output id="size-value" for="size">32 px</output>
+<label for="weight">字重</label>
+<select id="weight">
+<option value="all">三档对照</option>
+<option value="300">300 细体</option>
+<option value="400">400 常规</option>
+<option value="500">500 中等</option>
+</select>
+</div>
+<label for="text">试字内容</label>
+<textarea id="text" rows="2" placeholder="输入想试排的文字"></textarea>
+<div id="panels" class="panels" aria-label="字重预览">
+<article data-weight="300"><h2>300 · 细体</h2><div class="sample"></div></article>
+<article data-weight="400"><h2>400 · 原版标准字重</h2><div class="sample"></div></article>
+<article data-weight="500"><h2>500 · 中等</h2><div class="sample"></div></article>
+</div>
+<p id="status" role="status">正在加载字体…</p>
+<footer><a href="OFL.txt">SIL Open Font License 1.1</a><a href="https://github.com/atelier-anchor/smiley-sans">得意黑原版</a></footer>
+</main>
+<script>
+const text = document.querySelector('#text');
+const size = document.querySelector('#size');
+const sizeValue = document.querySelector('#size-value');
+const select = document.querySelector('#weight');
+const cards = document.querySelectorAll('article[data-weight]');
+const buttons = document.querySelectorAll('[data-preset]');
+const presets = {
+  body: {size:24, text:'周末早上，可以沿着河岸走到旧街。桥下有几棵榕树，树荫一直延伸到石阶。过了桥，街口的咖啡店刚开门，里面还很安静。再往前走一段，就能看到河边的书店。'},
+  title: {size:54, text:'沿着河岸散步'},
+  latin: {size:34, text:'NEW VIEW\nWalk along the river.\n0123456789'},
+};
+function updateText() {
+  for (const card of cards) card.querySelector('.sample').textContent = text.value;
+}
+function updateSize() {
+  const value = size.value + ' px';
+  sizeValue.value = value;
+  document.documentElement.style.setProperty('--preview-size', size.value + 'px');
+}
+function preset(key) {
+  text.value = presets[key].text;
+  size.value = presets[key].size;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.preset === key));
+  updateText();
+  updateSize();
+}
+for (const button of buttons) button.addEventListener('click', () => preset(button.dataset.preset));
+size.addEventListener('input', updateSize);
+text.addEventListener('input', () => {
+  for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+  updateText();
+});
+select.addEventListener('change', () => {
+  const w = select.value;
+  document.querySelector('#panels').classList.toggle('single', w !== 'all');
+  for (const card of cards) card.hidden = w !== 'all' && card.dataset.weight !== w;
+});
+preset('body');
+const status = document.querySelector('#status');
+Promise.all([300,400,500].map(w=>document.fonts.load(w + ' 24px Deyi','得意多重黑')))
+  .then(fonts=>{ if(fonts.some(f=>!f.length)) throw Error('missing'); status.hidden=true; })
+  .catch(()=>{ status.textContent='预览字体加载失败，请刷新页面。'; });
+</script>
+</body>
+</html>
