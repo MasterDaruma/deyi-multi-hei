@@ -47,12 +47,11 @@ button {
   font-size: 23px;
   font-weight: 500;
 }
-.brand i {
-  width: 30px;
-  height: 26px;
-  display: inline-block;
-  background: repeating-linear-gradient(101deg,transparent 0 4px,var(--accent) 4px 8px,transparent 8px 10px);
-  clip-path: polygon(8% 18%,100% 0,91% 82%,0 100%);
+.brand-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 nav {
   display: flex;
@@ -562,9 +561,9 @@ button:disabled {
     font-size: 18px;
     gap: 5px;
   }
-  .brand i {
-    width: 20px;
-    height: 20px;
+  .brand-icon {
+    width: 21px;
+    height: 21px;
   }
   .top nav {
     gap: 8px;
