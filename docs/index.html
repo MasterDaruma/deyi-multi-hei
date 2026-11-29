@@ -7,6 +7,7 @@
   <title>得意多重黑 · 在线试字</title>
   <link rel="stylesheet" href="assets/specimen.css">
   <script type="module" src="assets/specimen.js"></script>
+  <script type="module" src="assets/download.js"></script>
 </head>
 <body>
   <header class="top">
@@ -15,7 +16,10 @@
       <nav aria-label="项目链接">
         <a href="https://github.com/MasterDaruma/deyi-multi-hei">GitHub ↗</a>
         <a href="https://github.com/MasterDaruma/deyi-multi-hei/issues/new">提交反馈 ↗</a>
-        <a class="download" href="https://github.com/MasterDaruma/deyi-multi-hei/releases/latest">下载字体 ↓</a>
+        <div class="download-control">
+          <a class="download" id="download-font" href="https://github.com/MasterDaruma/deyi-multi-hei/releases/download/v1.0.0/DeyiMultiHei-v1.0.0.zip" aria-describedby="download-version">下载字体 ↓</a>
+          <span class="download-tooltip" id="download-version" role="tooltip">v1.0.0 · ZIP</span>
+        </div>
       </nav>
     </div>
   </header>

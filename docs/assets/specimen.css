@@ -65,6 +65,33 @@ nav {
   padding: 9px 18px;
   border-radius: 5px;
 }
+.download-control {
+  position: relative;
+}
+.download-control .download {
+  display: block;
+}
+.download-tooltip {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 5px 9px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  font-size: 14px;
+}
+.download-control:hover .download-tooltip,
+.download-control:focus-within .download-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
 .hero {
   padding: 43px 0 33px;
   display: flex;
