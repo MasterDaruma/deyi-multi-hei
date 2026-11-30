@@ -1,13 +1,15 @@
 # 得意多重黑
 
+这是一款基于 [atelierAnchor 的得意黑（Smiley Sans）](https://github.com/atelier-anchor/smiley-sans) 制作的独立衍生字体。**400 常规就是得意黑原版字重**，300 细体和 500 中等是本项目新增的字重。
+
+[在线预览](https://masterdaruma.github.io/deyi-multi-hei/) · [下载安装](#下载安装)
+
 ![得意多重黑 Deyi Multi Hei，300 细体、400 常规、500 中等](docs/assets/hero.png)
 
 [![build · GitHub Pages](https://github.com/MasterDaruma/deyi-multi-hei/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://github.com/MasterDaruma/deyi-multi-hei/actions/workflows/pages/pages-build-deployment)
 [![release · 最新版本](https://img.shields.io/github/v/release/MasterDaruma/deyi-multi-hei?label=release)](https://github.com/MasterDaruma/deyi-multi-hei/releases/latest)
 
 **得意多重黑是一款窄身、微斜的中文黑体，提供 300、400、500 三个字重。** 大标题可以更有分量，小字号的说明和正文也可以排得轻一点。三档放在同一页，既能拉开层级，也能保留得意黑斜着往前走的劲儿。
-
-这是一款基于 [atelierAnchor 的得意黑（Smiley Sans）](https://github.com/atelier-anchor/smiley-sans) 制作的独立衍生字体。**400 常规就是得意黑原版字重**，300 细体和 500 中等是本项目新增的字重。
 
 <h2><a href="https://masterdaruma.github.io/deyi-multi-hei/" target="_blank" rel="noopener noreferrer">在线预览</a></h2>
 
@@ -19,7 +21,7 @@
 
 ![得意多重黑的正文、标题和三档混合排版样例](docs/assets/usage.png)
 
-[下载安装](#下载安装) · [提交反馈](https://github.com/MasterDaruma/deyi-multi-hei/issues/new)
+[提交反馈](https://github.com/MasterDaruma/deyi-multi-hei/issues/new)
 
 ## 字重与排版
 
